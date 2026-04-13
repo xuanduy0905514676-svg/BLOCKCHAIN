@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fabric-banking-backend
+    environment:
+      PORT: 4000
+      MOCK_MODE: "true"
+      WALLET_PATH: /app/wallet
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend/wallet:/app/wallet
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: /api
+    container_name: fabric-banking-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
